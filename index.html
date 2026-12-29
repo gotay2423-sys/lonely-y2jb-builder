@@ -123,6 +123,59 @@
     code { background: #0c101a; padding: 2px 5px; border-radius: 4px; color: var(--frost); font-size: 11.5px; }
     footer { margin-top: 20px; text-align: center; font-size: 11.5px; color: var(--muted); }
     footer a { color: var(--gold-light); text-decoration: none; }
+    .guide-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, #1b2338, #101624);
+      border: 1px solid var(--gold); color: var(--gold-light);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55); font-size: 12.5px; font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .guide-fab:hover { border-color: var(--frost); color: #fff; background: #1e2942; }
+    .guide-fab .q-dot {
+      display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(212, 175, 55, 0.18); border: 1px solid var(--gold); font-size: 11px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(4, 6, 12, 0.78); backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-light); }
+    .modal-close { padding: 4px 9px; font-size: 14px; line-height: 1; }
+    .guide-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .guide-tabs button { flex: 1; padding: 7px 10px; font-size: 12px; }
+    .guide-tabs button.active {
+      background: rgba(0, 240, 255, 0.12); border-color: var(--frost); color: var(--frost);
+    }
+    .guide-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .guide-steps li {
+      display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px;
+    }
+    .step-num {
+      flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold);
+      color: var(--gold-light); font-size: 11.5px; font-weight: 800; margin-top: 1px;
+    }
+    .step-body strong { display: block; font-size: 13px; color: #fff; margin-bottom: 2px; }
+    .step-body p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .short-wrap {
+      width: 100%; max-width: 315px; margin: 0 auto; aspect-ratio: 9 / 16;
+      border-radius: 12px; overflow: hidden; background: #05070c;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .short-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
   </style>
 </head>
 <body>
@@ -220,6 +273,69 @@
     <a href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener">ps5-y2jb-autoloader</a> &amp;
     <a href="https://github.com/gotay2423-sys/Lonely-host" target="_blank" rel="noopener">Lonely-host</a>.
   </footer>
+</div>
+
+<button type="button" class="guide-fab" id="guideFab" aria-haspopup="dialog" aria-controls="guideModal">
+  <span class="q-dot">?</span><span>Quick Guide</span>
+</button>
+
+<div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="guideTitle">Quick Setup Guide</h3>
+      <button type="button" class="modal-close" id="guideCloseBtn" aria-label="Close guide">&times;</button>
+    </div>
+    <div class="guide-tabs" id="guideTabs" hidden>
+      <button type="button" class="active" data-tab="steps">5-Step Guide</button>
+      <button type="button" data-tab="video">Watch Short</button>
+    </div>
+    <div id="guidePanelSteps">
+      <ol class="guide-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <strong>Install YouTube PKG (Once)</strong>
+            <p>Install the YouTube PKG matching your PS5 FW via <code>nexHEN Debug Settings &rarr; Package Installer</code> (see PKG table below).</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <strong>Pick Region &amp; Payloads</strong>
+            <p>Choose your YouTube region (<code>PPSA01650</code> US, <code>1651</code> EU, <code>1652</code> Asia) and a preset (<code>nexHEN-PS5 Suite</code> or <code>Clean JB</code>).</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <strong>Build &amp; Download on Phone / PC</strong>
+            <p>Click <b>Build &amp; Download Installer .ELF</b> (or <b>.ZIP</b> for FTP/USB). Do this on phone or PC — PS5 browser blocks downloads.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <strong>Send .ELF to PS5 Port 9021</strong>
+            <p>Close YouTube on PS5, then send the <code>.elf</code> to <code>&lt;PS5_IP&gt;:9021</code>. Wait ~15s for the <code>Lonely Y2JB installed!</code> toast.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">5</span>
+          <div class="step-body">
+            <strong>Reboot &amp; Launch YouTube</strong>
+            <p>Restart your PS5 and open YouTube. Relapse + your latest <code>nexHEN</code> / payloads auto-boot offline!</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div id="guidePanelVideo" hidden>
+      <div class="short-wrap">
+        <iframe id="guideShortFrame" title="Lonely Y2JB Quick Tutorial Short"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script type="module" src="./builder.js"></script>

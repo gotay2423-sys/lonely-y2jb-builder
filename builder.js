@@ -513,6 +513,48 @@ if (typeof document !== "undefined") {
     $("buildElfBtn").addEventListener("click", buildInstallerElf);
     $("buildZipBtn").addEventListener("click", buildBundleZip);
 
+    // Corner Quick Guide modal + lazy YouTube Short embed
+    const modal = $("guideModal");
+    const tabsEl = $("guideTabs");
+    const stepsPanel = $("guidePanelSteps");
+    const videoPanel = $("guidePanelVideo");
+    const shortFrame = $("guideShortFrame");
+    const videoId = (catalog.tutorialVideoId || "").trim();
+
+    if (videoId && tabsEl) {
+      tabsEl.hidden = false;
+    }
+
+    function setGuideTab(tab) {
+      const showVideo = tab === "video" && Boolean(videoId);
+      stepsPanel.hidden = showVideo;
+      videoPanel.hidden = !showVideo;
+      tabsEl.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === (showVideo ? "video" : "steps"));
+      });
+      if (showVideo && !shortFrame.src) {
+        shortFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1`;
+      }
+    }
+
+    function closeGuide() {
+      modal.classList.remove("open");
+      if (shortFrame.src) shortFrame.removeAttribute("src");
+      setGuideTab("steps");
+    }
+
+    $("guideFab").addEventListener("click", () => {
+      setGuideTab("steps");
+      modal.classList.add("open");
+    });
+    $("guideCloseBtn").addEventListener("click", closeGuide);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeGuide(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeGuide(); });
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
+      if (btn) setGuideTab(btn.dataset.tab);
+    });
+
     render();
   }
 

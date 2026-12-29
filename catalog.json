@@ -1,6 +1,7 @@
 {
   "name": "Lonely YouTube (Y2JB) Builder",
   "version": "1.0.0",
+  "tutorialVideoId": "",
   "autoloader": {
     "source": "itsPLK/ps5-y2jb-autoloader v1.2.0-b8ac3b3 (Y2JB + Relapse 7.00-13.60 / Lapse 4.03-10.01)",
     "download0Gz": "./assets/download0.dat.gz",
