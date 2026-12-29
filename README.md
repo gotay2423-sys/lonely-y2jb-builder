@@ -20,6 +20,6 @@ PS5_PAYLOAD_SDK=/home/gotay/Tools/ps5-payload-sdk make -C stub
 - **edisnord, ntfargo, Sonic_Iso & contributors** — [Relapse-Y2JB](https://github.com/edisnord/relapse-y2jb) & [Relapse-Exploit](https://github.com/ntfargo/Relapse-Exploit) (MIT)
 - **ufm42** — `kexp` kernel shellcode
 - **John Törnblom** — [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) & `elfldr` (GPLv3)
-- **EchoStretch** — `nexHEN-PS5`
+- **ItsJokerZz** — `nexHEN-PS5`
 - **drakmor** — `NanoDNS`
 - **gotay2423-sys (Lonely)** — `Lonely-host`, `discord-vibe`, `DualSensePlus+` & `lonely-y2jb-builder`
