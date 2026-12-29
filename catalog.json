@@ -1,0 +1,85 @@
+{
+  "name": "Lonely YouTube (Y2JB) Builder",
+  "version": "1.0.0",
+  "autoloader": {
+    "source": "itsPLK/ps5-y2jb-autoloader v1.2.0-b8ac3b3 (Y2JB + Relapse 7.00-13.60 / Lapse 4.03-10.01)",
+    "download0Gz": "./assets/download0.dat.gz",
+    "download0Sha256": "1df344ca45c24b7116cb11f6fe7328e974e898667395c1008edf03dcd2557ba2",
+    "stubElf": "./assets/lonely_y2jb_stub.elf"
+  },
+  "regions": [
+    { "id": "AUTO",      "label": "Auto-Detect (All Installed YouTube Apps)", "dir": "ps5_autoloader" },
+    { "id": "PPSA01650", "label": "US / Americas (PPSA01650)", "dir": "ps5_autoloader_PPSA01650" },
+    { "id": "PPSA01651", "label": "EU / Europe (PPSA01651)",   "dir": "ps5_autoloader_PPSA01651" },
+    { "id": "PPSA01652", "label": "Asia / Japan (PPSA01652)",  "dir": "ps5_autoloader_PPSA01652" }
+  ],
+  "presets": [
+    {
+      "id": "nexhen-suite",
+      "label": "nexHEN-PS5 Suite",
+      "desc": "nexHEN-PS5 core + Discord Vibe + DualSensePlus+",
+      "payloads": ["nexhen", "discord-vibe", "dualsenseplus"]
+    },
+    {
+      "id": "nexhen-minimal",
+      "label": "nexHEN-PS5 Only",
+      "desc": "Just nexHEN-PS5 (cleanest homebrew setup)",
+      "payloads": ["nexhen"]
+    },
+    {
+      "id": "clean-jb",
+      "label": "Clean Jailbreak (No HEN)",
+      "desc": "Pure kernel exploit + elfldr :9021 only (zero HEN)",
+      "payloads": []
+    }
+  ],
+  "payloadBaseUrl": "https://raw.githubusercontent.com/gotay2423-sys/Lonely-host/main/ps5/payloads/",
+  "payloads": [
+    {
+      "id": "nexhen",
+      "name": "nexHEN-PS5",
+      "filename": "nexHEN-PS5.elf",
+      "category": "Core HEN",
+      "default": true,
+      "first": true,
+      "delayMs": 3000,
+      "desc": "All-in-one Homebrew Enabler & Debug Settings"
+    },
+    {
+      "id": "discord-vibe",
+      "name": "discord-vibe",
+      "filename": "discord-vibe.elf",
+      "category": "Lonely Work",
+      "default": true,
+      "delayMs": 1500,
+      "desc": "Native Discord Game Base voice & 1080p60 DAVE E2EE Go Live streaming"
+    },
+    {
+      "id": "dualsenseplus",
+      "name": "DualSensePlus+ v2.0",
+      "filename": "dualsenseplus.elf",
+      "category": "Lonely Work",
+      "default": true,
+      "delayMs": 1500,
+      "desc": "USB-first DualSense & Edge tuning, remapping, calibration & 5-tab Web UI"
+    },
+    {
+      "id": "nanodns",
+      "name": "NanoDNS",
+      "filename": "nanodns.elf",
+      "category": "Network",
+      "default": false,
+      "delayMs": 1000,
+      "desc": "Lightweight DNS blocker daemon (recommended with discord-vibe)"
+    },
+    {
+      "id": "zftpd",
+      "name": "zftpd",
+      "filename": "zftpd-ps5.elf",
+      "category": "Network",
+      "default": false,
+      "delayMs": 1000,
+      "desc": "High-speed FTP server (Port 21 / 1337)"
+    }
+  ]
+}
