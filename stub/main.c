@@ -76,6 +76,11 @@ static int path_exists(const char *path) {
     return stat(path, &st) == 0;
 }
 
+static int path_exists_nonempty(const char *path) {
+    struct stat st;
+    return stat(path, &st) == 0 && st.st_size > 0;
+}
+
 static int mkdir_p(const char *path) {
     char tmp[512];
     snprintf(tmp, sizeof(tmp), "%s", path);
@@ -143,6 +148,57 @@ static int copy_file_once(const char *src_path, const char *dst_path) {
     close(out_fd);
     if (rc != 0) unlink(dst_path);
     return rc;
+}
+
+static int copy_file_atomic(const char *src_path, const char *dst_path) {
+    char tmp_path[512];
+    snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", dst_path);
+    int in_fd = open(src_path, O_RDONLY);
+    if (in_fd < 0) return -1;
+    int out_fd = open(tmp_path, O_WRONLY | O_CREAT | O_TRUNC, 0777);
+    if (out_fd < 0) {
+        close(in_fd);
+        return -1;
+    }
+    uint8_t buf[65536];
+    ssize_t n;
+    int rc = 0;
+    while ((n = read(in_fd, buf, sizeof(buf))) > 0) {
+        if (write_all_fd(out_fd, buf, (size_t)n) != 0) {
+            rc = -1;
+            break;
+        }
+    }
+    if (n < 0) rc = -1;
+    close(in_fd);
+    close(out_fd);
+    if (rc != 0) {
+        unlink(tmp_path);
+        return -1;
+    }
+    if (rename(tmp_path, dst_path) != 0) {
+        unlink(tmp_path);
+        return -1;
+    }
+    return 0;
+}
+
+/* Avoid mid-boot v1 -> v2 self-re-exec panics: keep /data/nexHEN/latest.elf
+ * as the single source of truth (seeding it only on fresh installs) and point
+ * ps5_autoloader's nexHEN-PS5.elf at it via symlink (with atomic copy fallback). */
+static int install_nexhen_payload(const char *ppath, const uint8_t *data, size_t len) {
+    static const char *NEXHEN_LATEST = "/data/nexHEN/latest.elf";
+    if (mkdir_p("/data/nexHEN") == 0 && !path_exists_nonempty(NEXHEN_LATEST)) {
+        write_file_atomic(NEXHEN_LATEST, data, len);
+    }
+    if (path_exists_nonempty(NEXHEN_LATEST)) {
+        unlink(ppath);
+        if (symlink(NEXHEN_LATEST, ppath) == 0)
+            return 0;
+        if (copy_file_atomic(NEXHEN_LATEST, ppath) == 0)
+            return 0;
+    }
+    return write_file_atomic(ppath, data, len);
 }
 
 static int fd_write_cb(const uint8_t *data, size_t len, void *ctx) {
@@ -296,7 +352,10 @@ int main(void) {
     for (uint32_t i = 0; i < hdr->payload_count; i++) {
         char ppath[384];
         snprintf(ppath, sizeof(ppath), "%s/%s", data_dir, entries[i].filename);
-        if (write_file_atomic(ppath, bundle + entries[i].offset, entries[i].length) != 0) {
+        int wrc = (strcmp(entries[i].filename, "nexHEN-PS5.elf") == 0)
+            ? install_nexhen_payload(ppath, bundle + entries[i].offset, entries[i].length)
+            : write_file_atomic(ppath, bundle + entries[i].offset, entries[i].length);
+        if (wrc != 0) {
             notify("Lonely Y2JB: Failed writing payload ELF to /data.");
             return 14;
         }

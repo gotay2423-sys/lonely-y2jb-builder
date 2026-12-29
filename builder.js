@@ -252,6 +252,7 @@ if (typeof document !== "undefined") {
       lines.push("# Clean Jailbreak (No HEN) — kernel exploit + elfldr :9021 only");
       return lines.join("\n") + "\n";
     }
+    lines.push("!2000");
     selected.forEach((item, idx) => {
       lines.push(item.filename);
       if (idx < selected.length - 1 && item.delayMs > 0) {
