@@ -1,5 +1,7 @@
 # Lonely YouTube (Y2JB) Builder
 
+**Live Builder Page:** https://gotay2423-sys.github.io/lonely-y2jb-builder/
+
 Lightweight, zero-bloat, 100% client-side PS5 YouTube (Y2JB) Startup Builder centered around **nexHEN-PS5** and Lonely homebrew (`discord-vibe`, `DualSensePlus+`, etc.) — **no VPS/backend server**.
 
 ## Features
